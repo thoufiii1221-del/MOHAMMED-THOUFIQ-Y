@@ -1,13 +1,344 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>mohammed</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahameed - Resume</title>
+  <style>
+    :root {
+      --accent: #6c4cf1;
+      --accent-soft: #ede9fe;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 16px;
+    }
+
+    .resume {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .resume.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      color: #fff;
+      padding: 40px;
+    }
+
+    header h1 { font-size: 2.4rem; font-weight: 700; letter-spacing: 0.5px; }
+    header .role { font-size: 1.1rem; opacity: 0.95; margin-top: 4px; }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 18px;
+      font-size: 0.95rem;
+    }
+
+    .contact a { color: #fff; text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,0.6); }
+    .contact a:hover { border-bottom-style: solid; }
+
+    .body { padding: 32px 40px 40px; }
+
+    section { margin-bottom: 32px; }
+
+    section h2 {
+      font-size: 1.2rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--accent-soft);
+    }
+
+    .summary { color: #374151; }
+
+    .entry { margin-bottom: 18px; }
+    .entry:last-child { margin-bottom: 0; }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    .entry-title { font-weight: 600; font-size: 1.05rem; }
+    .entry-sub { color: var(--muted); font-size: 0.95rem; }
+    .entry-date {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    ul.details { margin: 8px 0 0 20px; color: #374151; }
+    ul.details li { margin-bottom: 4px; }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: default;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .skill:hover {
+      transform: translateY(-2px);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .skill-bar-list { display: grid; gap: 14px; }
+    .skill-bar-row label { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 4px; }
+    .bar { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), #a78bfa);
+      border-radius: 999px;
+      transition: width 1s ease;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin: 0 40px 24px;
+    }
+
+    .btn {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover { background: #5a3ce0; }
+
+    @media (max-width: 600px) {
+      header, .body { padding: 24px; }
+      header h1 { font-size: 1.8rem; }
+      .entry-head { flex-direction: column; }
+      .actions { margin: 0 24px 20px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .resume { box-shadow: none; border-radius: 0; }
+      .actions { display: none; }
+      .resume { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
-    <h1>Hello, World!</h1>
-    
-    
+
+  <div class="resume" id="resume">
+    <header>
+      <h1 id="name"></h1>
+      <div class="role" id="role"></div>
+      <div class="contact" id="contact"></div>
+    </header>
+
+    <div class="body">
+      <section>
+        <h2>Profile</h2>
+        <p class="summary" id="summary"></p>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div id="education"></div>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <div class="skill-bar-list" id="skillBars"></div>
+      </section>
+
+      <section>
+        <h2>Tools &amp; Technologies</h2>
+        <div class="skills" id="tools"></div>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <div id="projects"></div>
+      </section>
+
+      <section>
+        <h2>Interests</h2>
+        <div class="skills" id="interests"></div>
+      </section>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="printBtn">Download / Print PDF</button>
+    </div>
+  </div>
+
+  <script>
+    // ====== EDIT YOUR DETAILS HERE ======
+    const resumeData = {
+      name: "Mahameed",
+      role: "BSc Animation Student | Aspiring 2D & 3D Animator",
+      contact: {
+        email: "thoufiii1221@gmail.com",
+        phone: "8148034700"
+      },
+      summary:
+        "Creative and detail-oriented BSc Animation student at Adoro Multimedia with a passion for storytelling, character design, and motion. Eager to apply animation principles and digital tools to real-world projects and grow as a professional animator.",
+      education: [
+        {
+          title: "BSc Animation",
+          place: "Adoro Multimedia",
+          date: "Present",
+          details: [
+            "Studying 2D and 3D animation fundamentals, storyboarding, and visual design",
+            "Working on practical assignments in character animation and motion graphics"
+          ]
+        }
+      ],
+      skills: [
+        { name: "2D Animation", level: 80 },
+        { name: "Character Design", level: 75 },
+        { name: "Motion Graphics", level: 70 },
+        { name: "3D Animation Basics", level: 60 }
+      ],
+      tools: ["Adobe Animate", "Adobe Photoshop", "Adobe After Effects", "Blender", "HTML", "CSS", "JavaScript"],
+      projects: [
+        {
+          title: "Sample Animated Short",
+          place: "Academic Project",
+          date: "2026",
+          details: [
+            "Storyboarded, designed, and animated a short scene with character dialogue",
+            "Applied timing, easing, and squash-and-stretch principles"
+          ]
+        }
+      ],
+      interests: ["Storytelling", "Drawing", "Film", "Web Design"]
+    };
+    // ====================================
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function renderEntries(container, items) {
+      items.forEach(item => {
+        const entry = el("div", "entry");
+        const head = el("div", "entry-head");
+        const left = el("div");
+        left.appendChild(el("div", "entry-title", item.title));
+        left.appendChild(el("div", "entry-sub", item.place));
+        head.appendChild(left);
+        head.appendChild(el("div", "entry-date", item.date));
+        entry.appendChild(head);
+
+        if (item.details && item.details.length) {
+          const ul = el("ul", "details");
+          item.details.forEach(d => ul.appendChild(el("li", null, d)));
+          entry.appendChild(ul);
+        }
+        container.appendChild(entry);
+      });
+    }
+
+    function render() {
+      document.getElementById("name").textContent = resumeData.name;
+      document.getElementById("role").textContent = resumeData.role;
+      document.title = resumeData.name + " - Resume";
+
+      const contact = document.getElementById("contact");
+      contact.appendChild(el("a", null, resumeData.contact.email)).href = "mailto:" + resumeData.contact.email;
+      contact.appendChild(el("a", null, resumeData.contact.phone)).href = "tel:" + resumeData.contact.phone;
+
+      document.getElementById("summary").textContent = resumeData.summary;
+      renderEntries(document.getElementById("education"), resumeData.education);
+      renderEntries(document.getElementById("projects"), resumeData.projects);
+
+      const bars = document.getElementById("skillBars");
+      resumeData.skills.forEach(s => {
+        const row = el("div", "skill-bar-row");
+        const label = el("label");
+        label.appendChild(el("span", null, s.name));
+        label.appendChild(el("span", null, s.level + "%"));
+        const bar = el("div", "bar");
+        const fill = el("div", "bar-fill");
+        fill.dataset.level = s.level;
+        bar.appendChild(fill);
+        row.appendChild(label);
+        row.appendChild(bar);
+        bars.appendChild(row);
+      });
+
+      const tools = document.getElementById("tools");
+      resumeData.tools.forEach(t => tools.appendChild(el("span", "skill", t)));
+
+      const interests = document.getElementById("interests");
+      resumeData.interests.forEach(i => interests.appendChild(el("span", "skill", i)));
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      render();
+
+      // Fade in the resume card
+      requestAnimationFrame(() => {
+        document.getElementById("resume").classList.add("visible");
+      });
+
+      // Animate skill bars after a short delay
+      setTimeout(() => {
+        document.querySelectorAll(".bar-fill").forEach(f => {
+          f.style.width = f.dataset.level + "%";
+        });
+      }, 400);
+
+      // Print / save as PDF
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+    });
+  </script>
 </body>
 </html>
